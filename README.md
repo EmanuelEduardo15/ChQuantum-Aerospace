@@ -92,7 +92,7 @@ ChQuantum-Aerospace/
 ├── index.html
 ├── README.md
 │
-├── image/
+├── Image/
 │   └── ChQuantum_DPQ_Accelerator_Results.PNG
 │
 └── software/
@@ -110,7 +110,7 @@ Central access portal to the ChQuantum Aerospace modules\.
 
 ### Simulation Results
 
-**File:** `image/ChQuantum_DPQ_Accelerator_Results.PNG`
+**File:** `Image/ChQuantum_DPQ_Accelerator_Results.PNG`
 
 Graphical comparison of particle\-beam dynamics with and without DPQ\-based feedback damping\.
 
@@ -312,7 +312,7 @@ $$
 
 The following graph compares the evolution of beam size, measured by the standard deviation of particle positions, over 500 revolution turns\.
 
-![ChQuantum DPQ Accelerator Results](./image/ChQuantum_DPQ_Accelerator_Results.PNG)
+![ChQuantum DPQ Accelerator Results](./Image/ChQuantum_DPQ_Accelerator_Results.PNG)
 
 **Red:** Without DPQ Feedback\.
 **Cyan:** With DPQ\-Based Feedback Damping\.
@@ -364,7 +364,7 @@ The ChQuantum project distinguishes between three dimensions of development:
 - Computational implementation and simulation\.
 - Physical experimentation and quantitative evaluation\.
 
-The image\-processing prototype exhibited the following observed behaviors:
+The Image\-processing prototype exhibited the following observed behaviors:
 
 |Parameter|Observed Behavior                         |
 |:--------|:-----------------------------------------|
