@@ -312,7 +312,7 @@ $$
 
 The following graph compares the evolution of beam size, measured by the standard deviation of particle positions, over 500 revolution turns\.
 
-![ChQuantum DPQ Accelerator Results](./image/ChQuantum_DPQ_Accelerator_Results.png)
+![ChQuantum DPQ Accelerator Results](./image/ChQuantum_DPQ_Accelerator_Results.PNG)
 
 **Red:** Without DPQ Feedback\.
 **Cyan:** With DPQ\-Based Feedback Damping\.
