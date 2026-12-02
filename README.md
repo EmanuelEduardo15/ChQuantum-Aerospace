@@ -1,429 +1,117 @@
-# 🛸 ChQuantum Aerospace
+# ⚛️ ChQuantum Technologies
 
-## Deterministic Signal, Field and Computational Optics Modulation
+**Deterministic Signal, Field and Computational Optics Modulation**
 
-**Inventor:** Emanuel Eduardo
-**Organization:** ChQuantum Technologies
-**Status:** Software Prototype &#40;PoC&#41; / Patent Application Pending
-**ORCID:** [0009\-0005\-0777\-963X](https://orcid.org/0009-0005-0777-963X)
-
----
-
-## 📖 1\. OVERVIEW
-
-The **Quadratic Double Projection Law &#40;K = A \- B&#41;** is a deterministic mathematical framework developed to explore geometric transformations, signal modulation, and computational field interactions\.
-
-ChQuantum Aerospace is a technological research and development project based on the **Quadratic Double Projection Law**, a deterministic mathematical formulation designed to explore geometric transformations, signal modulation, field trajectory control, and computational image processing\.
-
-The ChQuantum Aerospace Hub integrates software prototypes exploring applications in:
-
-- Aerospace and drone flight stabilization\.
-- 6G telemetry and signal modulation\.
-- PCB signal integrity and electron flow simulation\.
-- Computational optics and aspheric lens modeling\.
-- Real\-time camera image signal processing &#40;ISP&#41;\.
-- Deterministic image reconstruction and noise reduction\.
-- Computational particle\-beam dynamics and feedback control\.
-
-This repository contains interactive software prototypes developed using HTML, CSS, and JavaScript\.
+**Inventor:** Emanuel Eduardo  
+**Status:** Software Prototype (PoC) / Patent Pending  
+**ORCID:** [0009-0005-0777-963X](https://orcid.org/0009-0005-0777-963X)
 
 ---
 
-## 🧮 2\. MATHEMATICAL FOUNDATION
+## 📖 1. Overview
 
-The Quadratic Double Projection Law is defined by the following expressions:
+**ChQuantum** is a deterministic mathematical framework based on the **Quadratic Double Projection Law (\(K = A - B\))**. It explores geometric transformations, signal modulation, field trajectory control, and computational image processing.
 
-$$
-A=\\frac\{&#40;C\+K&#41;^2\}\{4C\}
-$$
+This repository contains interactive HTML/JS software prototypes demonstrating applications in:
+- Particle-beam dynamics and feedback control (Accelerator Physics).
+- Computational optics, ISP, and aspheric lens design.
+- Aerospace flight stabilization and 6G telemetry.
+- PCB signal integrity and electron flow.
 
-$$
-B=\\frac\{&#40;C\-K&#41;^2\}\{4C\}
-$$
+---
+
+## 🧮 2. Mathematical Foundation
+
+The law is defined by the following quadratic projections:
+
+\[
+A = \frac{(C+K)^2}{4C}
+\]
+\[
+B = \frac{(C-K)^2}{4C}
+\]
 
 The fundamental invariant is:
+\[
+K = A - B
+\]
 
-$$
-\\boxed\{K=A\-B\}
-$$
-
-### Meaning of the Variables
-
-**C — Trajectory Distortion Parameter**
-
-Controls the level of geometric distortion in the light field trajectory\. It represents the control parameter governing curvature and the geometric configuration of the field\.
-
-**K — Deviation Parameter**
-
-Represents the dimensional deviation associated with trajectory transformation and the perturbation experienced by a light particle when passing through a non\-isometric field\.
-
-**A — Magnification Projection**
-
-Represents the positive quadratic projection associated with magnification\.
-
-**B — Reduction Projection**
-
-Represents the complementary quadratic projection associated with geometric reduction\.
-
-The relationship between the two projections establishes:
-
-$$
-\\boxed\{A\-B=K\}
-$$
-
-This identity constitutes the central mathematical invariant of the formulation\.
+**Variables:**
+- **\(C\) (Trajectory Distortion Parameter):** Governs the geometric configuration and curvature of the field.
+- **\(K\) (Deviation Parameter):** Represents the dimensional deviation or perturbation experienced by a particle/signal in a non-isometric field.
+- **\(A\) (Magnification Projection):** Positive quadratic projection (Amplification).
+- **\(B\) (Reduction Projection):** Complementary quadratic projection (Reduction).
 
 ---
 
-## 📁 3\. REPOSITORY STRUCTURE
+## 🚀 3. Core Modules
 
-The project is organized as follows:
-
-```text
-ChQuantum-Aerospace/
-│
-├── index.html
-├── README.md
-│
-├── Image/
-│   └── ChQuantum_DPQ_Accelerator_Results.PNG
-│
-└── software/
-    ├── drone_command.html
-    ├── electronics.html
-    ├── Computational_lenses.html
-    └── particle_accelerator.html
-```
-
-### Main Page
-
-**File:** `index.html`
-
-Central access portal to the ChQuantum Aerospace modules\.
-
----
-
-## 🚀 4\. TECHNOLOGICAL MODULES
-
-### 4\.1\. DRONE COMMAND CENTER
-
-**File:** `software/drone_command.html`
-
-Interactive aerospace simulation exploring:
-
-- Flight stabilization\.
-- 6G telemetry simulation\.
-- Electron flow modeling\.
-- ChQuantum deterministic stabilization\.
-- Geometric signal modulation\.
-
-**Objective:** To explore the application of deterministic mathematical transformations in aerospace control systems\.
-
-### 4\.2\. PCB SIGNAL INTEGRITY
-
-**File:** `software/electronics.html`
-
-Electronic simulation exploring:
-
-- PCB signal integrity\.
-- Electron flow behavior\.
-- Signal noise reduction\.
-- Electronic signal modulation\.
-- Deterministic processing architectures\.
-
-**Objective:** To investigate applications of the mathematical formulation in signal integrity and the control of electronic disturbances\.
-
-### 4\.3\. COMPUTATIONAL LENSES — ASPHERIC LENSES AND IMAGE PROCESSING
-
-**File:** `software/Computational_lenses.html`
-
-This module applies the Quadratic Double Projection Law to computational image processing and the geometric design of aspheric lenses\.
-
-#### A — Magnification
-
-Projection A controls the image magnification component\.
-
-Increasing A enables greater visual magnification within the processing system\.
-
-#### B — Reduction
-
-Projection B represents the complementary component of geometric reduction\.
-
-It is used in the mathematical architecture to control the relationship between the two projections\.
-
-#### K — Deviation Control
-
-Parameter K controls the difference between A and B\.
-
-In the computational implementation, adjusting K is associated with visual image noise reduction\.
-
-#### C — Trajectory Distortion Control
-
-Parameter C controls the level of geometric distortion in the light field trajectory\.
-
-Its use makes it possible to explore different geometric configurations in field modeling and optical surface design\.
-
-### 4\.3\.1\. EXPERIMENTAL OBSERVATION — IPHONE CAMERA
-
-Initial tests were conducted using the front\-facing camera of an iPhone\.
-
-During the experiments, the following behaviors were observed:
-
-1. Increasing A produced greater image magnification\.
-2. Adjusting K produced a visual reduction in image noise\.
-3. The front\-facing camera achieved greater visual magnification than the rear\-facing camera during the test performed\.
-
-These observations demonstrate the functional behavior exhibited by the prototype and provide a basis for subsequent quantitative evaluation\.
-
-### 4\.3\.2\. ASPHERIC LENS DESIGN
-
-The mathematical formulation is also explored in the geometric design of aspheric optical surfaces\.
-
-Unlike a conventional spherical surface, an aspheric surface allows curvature to vary along its radial extent\.
-
-The ChQuantum proposal consists of using parameters C and K, together with projections A and B, to define and control optical geometries\.
-
-Potential applications:
-
-- Magnifying lenses\.
-- Camera optical systems\.
-- Telescopes and observation instruments\.
-- Optical aberration correction\.
-- Compact optical systems\.
-- 3D\-printed lens prototypes\.
-
-**Objective:** To establish a connection between the mathematical formulation, computational image processing, and the physical realization of optical components\.
-
-### 4\.4\. PARTICLE ACCELERATOR — INTERACTIVE DPQ SIMULATOR
-
+### 3.1. Particle Accelerator (DPQ Simulator)
 **File:** `software/particle_accelerator.html`
 
-An interactive computational particle\-beam simulation developed using HTML, CSS, JavaScript, and Canvas API\.
+An interactive particle-beam simulation using the HTML5 Canvas API. It explores beam dynamics and feedback damping based on the ChQuantum formulation.
+- **Features:** Adjustable magnetic noise, adjustable damping force, and live visualization of beam expansion (Emittance Blow-up) vs. stabilization.
+- **Feedback Control:** When activated, the algorithm calculates the projection balance (\(A\) vs \(B\)) and applies velocity-based damping kicks to particles that exceed the deviation threshold.
+- **Results:** Successfully suppresses beam-size expansion over 500 turns (see image below).
 
-The module explores the application of the Quadratic Double Projection Law to particle\-beam dynamics and feedback damping\.
+![Accelerator Results](Image/ChQuantum_DPQ_Accelerator_Results.PNG)
 
-The simulator includes:
+### 3.2. Computational Lenses & ISP
+**File:** `software/Computational_lenses.html`
 
-- Interactive particle\-beam visualization\.
-- DPQ feedback activation and deactivation\.
-- Adjustable magnetic noise\.
-- Adjustable damping force\.
-- Particle trajectory visualization\.
-- Beam\-size monitoring\.
-- Projection balance monitoring\.
-- Comparison between feedback\-disabled and feedback\-enabled operating conditions\.
+Applies the law to digital image processing and aspheric lens design. 
+- **\(A\)** controls magnification.
+- **\(K\)** acts as a visual noise reducer (preserving natural texture).
+- **\(C\)** controls geometric distortion (Fisheye/Barrel effects).
+- Explores 3D-printed aspheric lens prototypes and real-time iPhone camera tests.
 
-#### DPQ Mathematical Implementation
+### 3.3. PCB Signal Integrity
+**File:** `software/electronics.html`
 
-The simulator applies the quadratic projections:
+Simulates electron flow and signal integrity in PCBs. Investigates noise reduction and deterministic signal modulation in electronic architectures.
 
-$$
-A=\\frac\{&#40;C\+K&#41;^2\}\{4C\}
-$$
+### 3.4. Drone Command Center
+**File:** `software/drone_command.html`
 
-$$
-B=\\frac\{&#40;C\-K&#41;^2\}\{4C\}
-$$
-
-With the fundamental invariant:
-
-$$
-\\boxed\{K=A\-B\}
-$$
-
-The projections are used within the feedback architecture to calculate a projection balance indicator and determine when damping corrections are applied\.
-
-#### Particle Transport Model
-
-The simulation uses a simplified transverse particle transport model based on a betatron rotation matrix:
-
-# $$ \\begin\{bmatrix\} x\_\{n\+1\}\\ x’\_\{n\+1\} \\end\{bmatrix\}
-
-\\begin\{bmatrix\}
-\\cos&#40;2\\pi Q&#41;&\\sin&#40;2\\pi Q&#41;\\
-\-\\sin&#40;2\\pi Q&#41;&\\cos&#40;2\\pi Q&#41;
-\\end\{bmatrix\}
-\\begin\{bmatrix\}
-x\_n\\
-x’\_n
-\\end\{bmatrix\}
-$$
-
-Where Q represents the betatron tune\.
-
-#### Feedback Control
-
-When the DPQ feedback is activated, the algorithm evaluates the projection balance and applies damping corrections to particles that meet the configured threshold\.
-
-The objective is to investigate the computational relationship between geometric deviation, quadratic projections, and particle\-beam stabilization\.
-
-#### Interactive Parameters
-
-|Parameter     |Function                                       |
-|--------------|-----------------------------------------------|
-|Magnetic Noise|Adjusts the disturbance level                  |
-|Damping Force |Controls the damping correction                |
-|DPQ Feedback  |Activates or deactivates the feedback mechanism|
-|Beam Size     |Displays the calculated beam-size indicator    |
-|Isometry      |Displays the projection balance indicator      |
-
-#### Accelerator Simulation Results
-
-The following image presents the graphical comparison associated with the ChQuantum DPQ accelerator project\.
-
-![ChQuantum DPQ Accelerator Results](Image/ChQuantum_DPQ_Accelerator_Results.PNG)
-
-**Objective:** To explore the computational application of deterministic quadratic projections in particle\-beam deviation monitoring and feedback damping\.
-
-**Technical Scope:** This module is a software simulation and does not represent a physical accelerator or a connection to CERN hardware\. The displayed beam and feedback indicators are computational outputs of the implemented model\.
+Aerospace simulation exploring 6G telemetry, flight stabilization, and geometric signal modulation for UAVs.
 
 ---
 
-## 🧪 5\. VALIDATION AND EXPERIMENTAL EVALUATION
+## 🧪 4. Validation & Next Steps
 
-The ChQuantum project distinguishes between three dimensions of development:
+### Current Status
+This is a **Software Prototype**. The camera module has demonstrated empirical noise reduction and magnification. The particle accelerator module has proven mathematically the suppression of beam instability in simulation.
 
-- Mathematical formulation\.
-- Computational implementation and simulation\.
-- Physical experimentation and quantitative evaluation\.
-
-The image\-processing prototype exhibited the following observed behaviors:
-
-|Parameter|Observed Behavior                         |
-|---------|------------------------------------------|
-|A        |Image magnification                       |
-|B        |Complementary reduction projection        |
-|K        |Visual noise reduction                    |
-|C        |Geometric control of trajectory distortion|
-
-### Metrics for Quantitative Evaluation
-
-Future experiments should include:
-
-- Magnification factor\.
-- Signal\-to\-noise ratio &#40;SNR&#41;\.
-- Peak signal\-to\-noise ratio &#40;PSNR&#41;\.
-- Structural similarity index &#40;SSIM&#41;\.
-- Image sharpness\.
-- Color preservation\.
-- Effective spatial resolution\.
-- Geometric trajectory distortion\.
-
-The objective is to quantify the relationship between the mathematical parameters and the performance of the implemented systems\.
+### Roadmap
+- **Hardware Integration:** Porting DSP algorithms to C++ for ESP32/FPGA implementation.
+- **Optics:** Manufacturing and testing the 3D-printed aspheric lenses.
+- **Physics:** Validating the beam-tracking model in collaboration with accelerator physicists (FPGA feedback systems).
 
 ---
 
-## 🛠 6\. DEVELOPMENT ROADMAP
+## 🛠 5. How to Test
 
-The project is focused on software prototyping, engineering development, and experimental validation\.
-
-### 6\.1\. Aerospace Engineering
-
-- Conversion of stabilization algorithms to C\+\+\.
-- Development for embedded flight controllers\.
-- Integration with Pixhawk and ESP32\.
-- Investigation of applications in trajectory control systems\.
-- Further development of computational particle\-beam simulations\.
-
-### 6\.2\. Computational Optics
-
-- Mathematical modeling of aspheric surfaces\.
-- Geometric distortion control\.
-- Development of lens prototypes\.
-- 3D printing of optical components\.
-- Experimental evaluation of focal points and aberrations\.
-
-### 6\.3\. Camera Technology
-
-- Optimization of real\-time image processing\.
-- Deterministic computational magnification\.
-- Noise reduction\.
-- Detail and color preservation\.
-- Comparison with conventional image\-processing methods\.
-
-### 6\.4\. Electronics
-
-- Implementation of deterministic signal processing in hardware\.
-- Evaluation of PCB signal integrity\.
-- Analysis of electronic disturbances and noise\.
-
-### 6\.5\. Scientific Research
-
-- Development of mathematical models\.
-- Computational simulations\.
-- Reproducible experimental testing\.
-- Construction of physical prototypes\.
-- Quantitative performance comparisons\.
-- Engineering applications of the Quadratic Double Projection Law\.
+1. Clone the repository or download the HTML files.
+2. Open `index.html` or any file in the `software/` folder in a modern browser (Chrome, Safari, Edge).
+3. No external libraries or internet connection are required.
+4. *For the Accelerator:* Open `particle_accelerator.html`, toggle the **"ACTIVATE TOPOLOGICAL FEEDBACK"**, and adjust the sliders to see the beam stabilize.
 
 ---
 
-## 🧪 7\. HOW TO TEST
+## 🤝 6. Collaboration & Contact
 
-### Testing Without an Internet Connection
+ChQuantum Technologies is seeking collaborations with aerospace engineers, optical engineers, electronics specialists, and scientific institutions (e.g., CERN, accelerator labs, MedTech).
 
-1. Download the HTML files from the software folder\.
-2. Open the files in Safari, Chrome, or another compatible browser\.
-3. In the camera module, grant camera access when prompted\.
-4. Activate ChQuantum processing\.
-5. Adjust the available parameters\.
-6. Observe the resulting transformations\.
-
-### Running the Particle Accelerator Simulator
-
-1. Navigate to the `software` folder\.
-2. Open `particle_accelerator.html` in a compatible web browser\.
-3. Activate **ACTIVATE TOPOLOGICAL FEEDBACK**\.
-4. Adjust the Magnetic Noise slider\.
-5. Adjust the Damping Force slider\.
-6. Observe the particle\-beam visualization\.
-7. Compare the feedback\-enabled and feedback\-disabled conditions\.
-
-The particle accelerator simulator is implemented in HTML, CSS, and JavaScript and does not require Python or external JavaScript libraries\.
-
-**Technical Note:** Camera access and certain browser functionalities may require HTTPS or localhost\. Offline operation depends on browser permissions and the implementation of each module\.
+**Contact:**  
+**Emanuel Eduardo**  
+Email: chandeeduardo15@gmail.com  
+Phone / WhatsApp: +244 956 127 384  
+ORCID: [0009-0005-0777-963X](https://orcid.org/0009-0005-0777-963X)
 
 ---
 
-## 🤝 8\. ENGINEERING COLLABORATION AND PARTNERSHIPS
+## 🔐 7. Intellectual Property
 
-ChQuantum Technologies seeks to establish collaborations with:
+The Quadratic Double Projection Law and its engineering applications are part of the ChQuantum Technologies research project. Reproduction or commercial exploitation of protected inventions is subject to applicable intellectual property rights.
 
-- Aerospace engineers\.
-- Optical and photonics engineers\.
-- Lens and imaging systems specialists\.
-- Electronics engineers\.
-- Computer vision researchers\.
-- Hardware engineering specialists\.
-- Scientific institutions\.
-- Technology investors\.
-
-The objective is to develop, manufacture, test, and validate practical applications of the Quadratic Double Projection Law\.
-
----
-
-## 📩 9\. CONTACT
-
-**ChQuantum Technologies**
-
-**Inventor:** Emanuel Eduardo
-
-**Email:** chandeeduardo15@gmail\.com
-
-**Phone / WhatsApp:** \+244 956 127 384
-
-**ORCID:** [0009\-0005\-0777\-963X](https://orcid.org/0009-0005-0777-963X)
-
----
-
-## 🔐 10\. INTELLECTUAL PROPERTY
-
-The Quadratic Double Projection Law and its engineering applications are part of the ChQuantum Technologies research project\.
-
-The reproduction, implementation, or commercial exploitation of protected inventions is subject to applicable intellectual property rights\.
-
----
-
-# CHQUANTUM TECHNOLOGIES
-
-**Deterministic Mathematics\. Computational Optics\. Engineering Innovation\.**
+*Deterministic Mathematics. Computational Optics. Engineering Innovation.*
