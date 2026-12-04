@@ -57,7 +57,7 @@ An interactive particle-beam simulation using the HTML5 Canvas API. It explores 
 *   **Feedback Control:** When activated, the algorithm calculates the projection balance ($A$ vs $B$) and applies velocity-based damping kicks to particles that exceed the deviation threshold.
 *   **Results:** Successfully suppresses beam-size expansion over 500 turns (see image below).
 
-![Accelerator Results](Image/ChQuantum_DPQ_Accelerator_Results.PNG)
+![Accelerator Results](Image/ChQuantum_Topological_Control.PNG)
 
 ### 3.2. Computational Lenses & ISP
 **File:** `software/Computational_lenses.html`
