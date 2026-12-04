@@ -1,72 +1,65 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ChQuantum Accelerator: Stochastic Cooling</title>
+    <title>ChQuantum Accelerator: Topological Cooling</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; background: #050505; color: #00ffcc; font-family: 'Courier New', monospace; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-        
-        .header { padding: 12px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #333; background: #000; text-align: center; letter-spacing: 1px; text-transform: uppercase; }
-        
-        .canvas-container { flex: 1; position: relative; background: #000; overflow: hidden; border-bottom: 1px solid #333; }
+        .header { padding: 10px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #333; background: #000; text-align: center; text-transform: uppercase; }
+        .canvas-container { flex: 1; position: relative; background: #000; border-bottom: 1px solid #333; }
         canvas { display: block; width: 100%; height: 100%; }
         
-        /* Métricas no ecrã */
-        .metrics { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); padding: 10px; border: 1px solid #333; border-radius: 8px; font-size: 11px; z-index: 10; }
-        .metrics span { display: block; margin-bottom: 5px; color: #aaa; }
-        .metrics .val { font-size: 16px; font-weight: bold; color: #fff; }
+        .metrics { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); padding: 10px; border: 1px solid #333; border-radius: 8px; font-size: 11px; z-index: 10; width: 200px;}
+        .metrics span { display: block; margin-bottom: 3px; color: #aaa; }
+        .metrics .val { font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 8px;}
         
         .controls { padding: 10px; background: #111; display: flex; flex-direction: column; gap: 10px; }
-        
-        .btn-toggle { padding: 15px; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; background: #ff0033; color: white; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;}
-        .btn-toggle.active { background: #00ffcc; color: black; box-shadow: 0 0 20px rgba(0,255,204,0.4); }
-        
+        .btn-toggle { padding: 15px; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; background: #ff0033; color: white; transition: 0.3s; text-transform: uppercase; }
+        .btn-toggle.active { background: #00ffcc; color: black; }
         .slider-group { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #aaa; }
         input[type=range] { flex: 1; margin: 0 10px; accent-color: #00ffcc; }
     </style>
 </head>
 <body>
-
-    <div class="header">⚛️ Stochastic Cooling: Transverse Beam Damper</div>
-
+    <div class="header">⚛️ ChQuantum: Topological Stochastic Cooling</div>
     <div class="canvas-container">
         <div class="metrics">
+            <span>Orbit Center (C)</span>
+            <span class="val" id="valC" style="color: #fff;">0.000</span>
+            
+            <span>Beam Deviation (K)</span>
+            <span class="val" id="valK" style="color: #ffaa00;">0.000</span>
+            
+            <span>Isometry (Ic)</span>
+            <span class="val" id="valIso" style="color: #00ffcc;">1.000</span>
+            
             <span>RMS Emittance</span>
             <span class="val" id="emittance" style="color: #ff3333;">0.00</span>
-            <span style="margin-top:10px;">Beam Size (Std Dev)</span>
-            <span class="val" id="beamSize">0.00 mm</span>
         </div>
         <canvas id="simCanvas"></canvas>
     </div>
-
     <div class="controls">
-        <button id="btnLaw" class="btn-toggle">ACTIVATE STOCHASTIC COOLING</button>
-        
+        <button id="btnLaw" class="btn-toggle">ACTIVATE CHQUANTUM LAW</button>
         <div class="slider-group">
-            <span>Cooling Gain (Friction)</span>
-            <input type="range" id="sliderGain" min="0" max="100" value="30">
-            <span id="valGain">0.30</span>
+            <span>Noise Injection</span>
+            <input type="range" id="sliderNoise" min="0" max="100" value="20">
+            <span id="valNoise">0.20</span>
         </div>
     </div>
 
     <script>
         const canvas = document.getElementById('simCanvas');
         const ctx = canvas.getContext('2d');
-        
         const btnLaw = document.getElementById('btnLaw');
-        const sliderGain = document.getElementById('sliderGain');
+        const sliderNoise = document.getElementById('sliderNoise');
         
-        const emittanceText = document.getElementById('emittance');
-        const beamSizeText = document.getElementById('beamSize');
-
-        let coolingActive = false;
+        let lawActive = false;
         let particles = [];
         let emittanceHistory = [];
         
-        // Parâmetros Físicos
-        const numParticles = 500; // Reduzido para o browser não travar, mas visualmente representativo
+        const numParticles = 500; 
         const Q = 0.31; 
         
         function resize() {
@@ -77,125 +70,114 @@
         setTimeout(resize, 100);
 
         btnLaw.onclick = () => {
-            coolingActive = !coolingActive;
-            if (coolingActive) {
-                btnLaw.innerText = "STOCHASTIC COOLING: ON";
-                btnLaw.classList.add('active');
-            } else {
-                btnLaw.innerText = "ACTIVATE STOCHASTIC COOLING";
-                btnLaw.classList.remove('active');
-                // Reiniciar o sistema quando desliga
-                initParticles();
-                emittanceHistory = [];
-            }
+            lawActive = !lawActive;
+            btnLaw.innerText = lawActive ? "CHQUANTUM LAW: ON" : "ACTIVATE CHQUANTUM LAW";
+            btnLaw.classList.toggle('active');
+            if (!lawActive) { initParticles(); emittanceHistory = []; }
         };
 
-        sliderGain.addEventListener('input', () => {
-            document.getElementById('valGain').innerText = (sliderGain.value / 100).toFixed(2);
+        sliderNoise.addEventListener('input', () => {
+            document.getElementById('valNoise').innerText = (sliderNoise.value / 100).toFixed(2);
         });
 
         function initParticles() {
             particles = [];
             for (let i = 0; i < numParticles; i++) {
                 particles.push({
-                    x: (Math.random() - 0.5) * 10, // Posição
-                    xp: (Math.random() - 0.5) * 2  // Momento/Velocidade
+                    x: (Math.random() - 0.5) * 10, 
+                    xp: (Math.random() - 0.5) * 2  
                 });
             }
         }
 
         function loop() {
             requestAnimationFrame(loop);
-
-            // Limpar ecrã com rasto
             ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             const cy = canvas.height / 2;
             const scale = canvas.height / 30; 
             
-            // Desenhar parede do tubo
-            ctx.fillStyle = 'rgba(0, 255, 204, 0.05)';
-            ctx.fillRect(0, cy - 10 * scale, canvas.width, 20 * scale);
-            ctx.strokeStyle = 'rgba(0, 255, 204, 0.2)';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(0, cy - 10 * scale, canvas.width, 20 * scale);
-
-            // Eixo central (Órbita de referência)
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-            ctx.beginPath();
-            ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
 
-            const coolingGain = sliderGain.value / 100;
+            // Parâmetros de entrada
+            const noiseLevel = (sliderNoise.value / 100) * 0.05; // Intensidade do ruído
 
-            // Calcular a média do momento (para o Stochastic Cooling)
-            let sumXp = 0;
-            for (let p of particles) sumXp += p.xp;
+            // 1. Calcular a Média (Centro C)
+            let sumX = 0, sumXp = 0;
+            for (let p of particles) { sumX += p.x; sumXp += p.xp; }
+            let meanX = sumX / numParticles;
             let meanXp = sumXp / numParticles;
 
-            // Atualizar e desenhar
+            // 2. Calcular o Desvio Padrão (K do feixe)
+            let sumSq = 0;
+            for (let p of particles) sumSq += Math.pow(p.x - meanX, 2);
+            let K_beam = Math.sqrt(sumSq / numParticles);
+
+            // 3. A SUA LEI: Calcular Fronteiras A e B e Isometria
+            let C_abs = Math.max(Math.abs(meanX), 0.1); 
+            let A = ((C_abs + K_beam) ** 2) / (4 * C_abs);
+            let B = ((C_abs - K_beam) ** 2) / (4 * C_abs);
+            
+            // A Isometria: O quão equilibrado o feixe está (1.0 = Perfeito)
+            let isometria = Math.min(A, B) / (Math.max(A, B) + 1e-8);
+            
+            // O GANHO DO AMORTECEDOR É DITADO PELA SUA LEI
+            // Quanto menor a isometria, mais forte a lei atua para corrigir
+            let lei_ganho = 0;
+            if (lawActive && isometria < 0.95) {
+                // A força de correção é proporcional à queda da isometria
+                lei_ganho = (0.95 - isometria) * 2.0; 
+            }
+
+            // Atualizar Ecrã
+            document.getElementById('valC').innerText = meanX.toFixed(3);
+            document.getElementById('valK').innerText = K_beam.toFixed(3);
+            document.getElementById('valIso').innerText = isometria.toFixed(3);
+            document.getElementById('valIso').style.color = isometria > 0.9 ? "#00ffcc" : "#ff3333";
+
+            // Física das Partículas
             for (let p of particles) {
-                // 1. O FEEDBACK: Amortecimento do Momento
-                if (coolingActive) {
-                    p.xp -= coolingGain * (p.xp - meanXp);
-                    p.x *= 0.99; // Leve decaimento de posição para estabilizar
+                // Injetar Ruído (Aquecimento)
+                p.xp += (Math.random() - 0.5) * noiseLevel;
+
+                // A LEI ATUA AQUI (Stochastic Cooling com Ganho Topológico)
+                if (lawActive && lei_ganho > 0) {
+                    p.xp -= lei_ganho * (p.xp - meanXp); 
                 }
 
-                // 2. Matriz de Transporte (Simplética)
+                // Matriz de Transporte
                 let x_novo = p.x * Math.cos(2 * Math.PI * Q) + p.xp * Math.sin(2 * Math.PI * Q);
                 let xp_novo = -p.x * Math.sin(2 * Math.PI * Q) + p.xp * Math.cos(2 * Math.PI * Q);
-                
-                p.x = x_novo;
-                p.xp = xp_novo;
+                p.x = x_novo; p.xp = xp_novo;
 
-                // Desenhar
+                // Desenhar partícula
                 let px = Math.random() * canvas.width;
                 let py = cy + p.x * scale;
 
-                ctx.fillStyle = coolingActive ? '#00ffcc' : '#ff3333';
-                ctx.beginPath();
-                ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.fillStyle = lawActive ? '#00ffcc' : '#ff3333';
+                ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI * 2); ctx.fill();
             }
 
-            // Calcular Emitância RMS
+            // Emitância
             let x2 = 0, xp2 = 0, xxp = 0;
-            for (let p of particles) {
-                x2 += p.x * p.x;
-                xp2 += p.xp * p.xp;
-                xxp += p.x * p.xp;
-            }
-            x2 /= numParticles;
-            xp2 /= numParticles;
-            xxp /= numParticles;
-            
+            for (let p of particles) { x2 += p.x * p.x; xp2 += p.xp * p.xp; xxp += p.x * p.xp; }
+            x2 /= numParticles; xp2 /= numParticles; xxp /= numParticles;
             let emitancia = Math.sqrt(Math.max(0, x2 * xp2 - xxp * xxp));
             
-            // Atualizar UI
-            emittanceText.innerText = emitancia.toFixed(4) + " mm-mrad";
-            beamSizeText.innerText = Math.sqrt(x2).toFixed(3) + " mm";
+            document.getElementById('emittance').innerText = emitancia.toFixed(4);
 
-            if (coolingActive) {
-                emittanceText.style.color = "#00ffcc";
-                // Guardar histórico para o mini-gráfico
+            if (lawActive) {
                 emittanceHistory.push(emitancia);
                 if (emittanceHistory.length > canvas.width) emittanceHistory.shift();
-            } else {
-                emittanceText.style.color = "#ff3333";
-            }
-
-            // Desenhar mini-gráfico de emitância (curva exponencial)
-            if (emittanceHistory.length > 1) {
-                ctx.beginPath();
-                ctx.strokeStyle = 'rgba(255, 170, 0, 0.8)';
-                ctx.lineWidth = 2;
+                
+                ctx.beginPath(); ctx.strokeStyle = 'rgba(255, 170, 0, 0.8)'; ctx.lineWidth = 2;
                 let maxEmit = Math.max(...emittanceHistory, 0.1);
                 for (let i = 0; i < emittanceHistory.length; i++) {
                     let gx = (i / emittanceHistory.length) * canvas.width;
                     let gy = canvas.height - (emittanceHistory[i] / maxEmit) * (canvas.height * 0.3);
-                    if (i === 0) ctx.moveTo(gx, gy);
-                    else ctx.lineTo(gx, gy);
+                    if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
                 }
                 ctx.stroke();
             }
