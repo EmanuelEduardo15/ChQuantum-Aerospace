@@ -1,174 +1,95 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 
-# =====================================================
-# CHQUANTUM TECHNOLOGIES
-# DPQ-BASED BEAM STABILIZATION SIMULATION
-# =====================================================
+print("=== CHQUANTUM TOPOLOGICAL COOLING (TRUE LAW) ===\n")
 
-print("CHQUANTUM ACCELERATOR: DPQ FEEDBACK SIMULATION")
-print("=" * 55)
+# 1. Parâmetros Físicos
+N_particulas = 100000 
+N_voltas = 500
+Q = 0.31 
 
-# 1. PHYSICAL PARAMETERS
-np.random.seed(42)
+# Estado inicial
+x = np.random.normal(0, 0.5, N_particulas) 
+xp = np.random.normal(0, 0.1, N_particulas)
 
-N_particles = 1000
-N_turns = 500
-Q = 0.31  # Betatron tune
+# Matriz de Transporte (Simplética)
+def matriz_transporte(Q):
+    phi = 2 * np.pi * Q
+    return np.array([[np.cos(phi), np.sin(phi)],
+                     [-np.sin(phi), np.cos(phi)]])
 
-# Initial beam conditions
-x = np.random.normal(0, 0.5, N_particles)
-xp = np.random.normal(0, 0.05, N_particles)
+M = matriz_transporte(Q)
 
-def magnetic_noise():
-    return np.random.normal(0, 0.02, N_particles)
+historico_emitancia = []
+historico_isometria = []
 
-cos_q = np.cos(2 * np.pi * Q)
-sin_q = np.sin(2 * np.pi * Q)
+x_sim = x.copy()
+xp_sim = xp.copy()
 
-# =====================================================
-# 2. WITHOUT DPQ FEEDBACK
-# =====================================================
+# Parâmetros base
+ganho_base = 0.1 # Ganho máximo do amortecedor
 
-history_without = []
+for volta in range(N_voltas):
+    # 1. Movimento Linear
+    x_novo = M[0,0]*x_sim + M[0,1]*xp_sim
+    xp_novo = M[1,0]*x_sim + M[1,1]*xp_sim
+    
+    x_sim = x_novo
+    xp_sim = xp_novo
 
-x_without = x.copy()
-xp_without = xp.copy()
+    # ==========================================
+    # 2. A SUA LEI NO CONTROLO (Isometria)
+    # ==========================================
+    media_x = np.mean(x_sim)
+    media_xp = np.mean(xp_sim)
+    
+    # O desvio K do feixe (tamanho do feixe)
+    K_feixe = np.std(x_sim)
+    
+    # O centro C (evitar divisão por zero)
+    C_feixe = max(abs(media_x), 0.1)
+    
+    # Fronteiras A e B
+    A = ((C_feixe + K_feixe) ** 2) / (4 * C_feixe)
+    B = ((C_feixe - K_feixe) ** 2) / (4 * C_feixe)
+    
+    # A Isometria (1.0 = feixe perfeito, 0.0 = caos)
+    isometria = np.minimum(A, B) / (np.maximum(A, B) + 1e-8)
+    historico_isometria.append(isometria)
+    
+    # O GANHO É DITADO PELA SUA LEI
+    # Se a isometria for baixa, a lei aplica mais força. Se for alta, protege o feixe.
+    ganho_dinamico = ganho_base * (1.0 - isometria) 
+    
+    # 3. Aplicar o Kick (Stochastic Cooling controlado pela Lei)
+    xp_sim -= ganho_dinamico * (xp_sim - media_xp)
+    
+    # 4. Calcular Emitância
+    x2 = np.mean(x_sim**2)
+    xp2 = np.mean(xp_sim**2)
+    xxp = np.mean(x_sim * xp_sim)
+    
+    emitancia_rms = np.sqrt(x2 * xp2 - xxp**2)
+    historico_emitancia.append(emitancia_rms)
 
-for turn in range(N_turns):
+# Gráfico Duplo
+fig, ax1 = plt.subplots(figsize=(10, 6))
 
-    xp_without += magnetic_noise()
+color1 = '#00ffcc'
+ax1.set_xlabel('Turn Number', fontsize=12)
+ax1.set_ylabel('RMS Emittance (mm-mrad)', color=color1, fontsize=12)
+ax1.plot(historico_emitancia, color=color1, linewidth=2, label='RMS Emittance (Damped by Law)')
+ax1.tick_params(axis='y', labelcolor=color1)
+ax1.grid(True, alpha=0.2)
 
-    x_new = x_without * cos_q + xp_without * sin_q
-    xp_new = -x_without * sin_q + xp_without * cos_q
+# Eixo 2 para a Isometria
+ax2 = ax1.twinx()  
+color2 = '#ffaa00'
+ax2.set_ylabel('Isometry Index (Ic)', color=color2, fontsize=12)
+ax2.plot(historico_isometria, color=color2, linewidth=1.5, linestyle='--', label='Isometry (Ic)')
+ax2.tick_params(axis='y', labelcolor=color2)
+ax2.set_ylim(0, 1.1) # Isometria vai de 0 a 1
 
-    x_without = x_new
-    xp_without = xp_new
-
-    history_without.append(np.std(x_without))
-
-# =====================================================
-# 3. WITH DPQ-BASED FEEDBACK DAMPING
-# =====================================================
-
-history_with = []
-
-x_with = x.copy()
-xp_with = xp.copy()
-
-buffer_C = np.zeros(10)
-sum_C = 0.0
-index_C = 0
-
-for turn in range(N_turns):
-
-    xp_with += magnetic_noise()
-
-    # Central reference (C)
-    C = np.mean(x_with)
-
-    sum_C -= buffer_C[index_C]
-    buffer_C[index_C] = C
-    sum_C += C
-
-    index_C = (index_C + 1) % 10
-    C_filtered = sum_C / 10
-
-    # Dimensional deviation (K)
-    K = x_with - C_filtered
-
-    # Quadratic Double Projection
-    base = max(abs(C_filtered), 0.1)
-
-    A = ((base + K) ** 2) / (4 * base)
-    B = ((base - K) ** 2) / (4 * base)
-
-    # Isometric quality factor
-    iso = np.minimum(A, B) / (
-        np.maximum(A, B) + 1e-8
-    )
-
-    # Feedback damping
-    kick = np.where(
-        iso < 0.85,
-        -0.05 * xp_with,
-        0
-    )
-
-    xp_with += kick
-
-    # Beam transport
-    x_new = x_with * cos_q + xp_with * sin_q
-    xp_new = -x_with * sin_q + xp_with * cos_q
-
-    x_with = x_new
-    xp_with = xp_new
-
-    history_with.append(np.std(x_with))
-
-# =====================================================
-# 4. SCIENTIFIC COMPARISON GRAPH
-# =====================================================
-
-plt.figure(figsize=(12, 7))
-
-plt.plot(
-    history_without,
-    color='#e53935',
-    linewidth=2,
-    label='Without DPQ Feedback'
-)
-
-plt.plot(
-    history_with,
-    color='#00a6a6',
-    linewidth=2,
-    label='With DPQ-Based Feedback Damping'
-)
-
-plt.title(
-    'Beam Dynamics Simulation: Feedback Damping Comparison',
-    fontsize=15,
-    fontweight='bold'
-)
-
-plt.xlabel('Revolution Turns', fontsize=12)
-plt.ylabel('Beam Size (Standard Deviation)', fontsize=12)
-
-plt.legend(fontsize=11)
-plt.grid(True, alpha=0.3)
-plt.tight_layout()
-
-plt.savefig(
-    'ChQuantum_DPQ_Accelerator_Results.png',
-    dpi=300,
-    bbox_inches='tight'
-)
-
+plt.title('Beam Emittance Damping Controlled by Topological Identity (K=A-B)', fontsize=14)
+fig.tight_layout()
 plt.show()
-
-# =====================================================
-# 5. QUANTITATIVE RESULTS
-# =====================================================
-
-initial_size = history_without[0]
-final_without = history_without[-1]
-final_with = history_with[-1]
-
-print("\n========== SIMULATION RESULTS ==========")
-
-print(f"Initial beam size:       {initial_size:.6f}")
-print(f"Final size without DPQ:  {final_without:.6f}")
-print(f"Final size with DPQ:     {final_with:.6f}")
-
-if final_without > 0:
-    reduction = (
-        (final_without - final_with)
-        / final_without
-    ) * 100
-
-    print(f"Relative size difference: {reduction:.2f}%")
-
-print("\nSimulation completed.")
-print("Results saved as PNG.")
